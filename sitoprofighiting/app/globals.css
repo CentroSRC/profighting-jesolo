@@ -404,18 +404,74 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
 }
 
 @media (max-width: 760px) {
-  .wrap, .header-inner { width: calc(100% - 40px); } .site-header { height: 72px; } .desktop-nav, .header-cta { display: none; }
-  .mobile-menu { display: block; } .mobile-menu summary { list-style: none; display: grid; place-items: center; cursor: pointer; } .mobile-menu summary::-webkit-details-marker { display: none; } .mobile-menu nav { position: absolute; top: 72px; left: 0; right: 0; background: #141418; padding: 14px 20px 25px; display: grid; } .mobile-menu nav a { padding: 13px 0; border-bottom: 1px solid #303034; font-size: 14px; } .mobile-menu nav a:last-child { color: #ff737c; }
-  .section-pad { padding: 85px 0; } .section-heading { display: block; margin-bottom: 38px; } .section-heading > p { margin-top: 22px; font-size: 14px; } .section-label { margin-bottom: 20px; }
-  .hero { min-height: 780px; min-height: 100svh; padding-top: 72px; } .hero-slide img { object-position: 62% 28%; } .hero-shade { background: linear-gradient(90deg, rgba(4,4,6,.9),rgba(4,4,6,.52)), linear-gradient(0deg, rgba(4,4,6,.92), transparent 58%); } .hero-content { padding-top: 70px; } .hero-copy { padding-bottom: 64px; } .hero h1 { font-size: clamp(3.4rem, 11.5vw, 5.2rem); margin: 20px 0; } .eyebrow { font-size: 9px; line-height: 1.5; } .hero-description { font-size: 14px; } .hero-actions { flex-wrap: wrap; } .button { padding: 0 18px; gap: 12px; } .hero-bottom > p { display: none; }
-  .goals-black-grid { grid-template-columns: 1fr; } .goal-black-card { min-height: auto; padding: 20px; }
-  .goals-foot { align-items: start; gap: 20px; } .goals-foot span { max-width: 190px; line-height: 1.5; } .goals-foot a { white-space: nowrap; }
-  .course-panels, .trainer, .faq-layout, .contact-grid { grid-template-columns: 1fr; } .course-panels { gap: 18px; } .course-image { height: 380px; } .course-content { padding: 25px; } .image-title { left: 25px; } .trainer { gap: 35px; } .trainer-photo { height: auto; aspect-ratio: 4/5; } .trainer-reverse .trainer-photo { order: 0; } .trainer + .trainer { margin-top: 80px; } .trainer-copy h3 { font-size: 5rem; } .stats { gap: 30px; }
-  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 190px 190px; } .gallery-1 { grid-row: span 2; } .gallery-5 { grid-column: span 2; } .faq-layout { gap: 45px; } .contact-form { padding: 25px; } .contact-card { padding: 28px; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 45px; } .footer-top { text-align: left; } .footer-bottom { flex-wrap: wrap; line-height: 1.5; } .footer-bottom span:nth-child(2) { display: none; }
+  .wrap, .header-inner { width: calc(100% - 40px); }
+  .site-header { height: 72px; }
+  .desktop-nav, .header-cta { display: none; }
+  .mobile-menu { display: block; }
+  .mobile-menu summary { list-style: none; display: grid; place-items: center; cursor: pointer; }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu nav { position: absolute; top: 72px; left: 0; right: 0; background: #141418; padding: 14px 20px 25px; display: grid; }
+  .mobile-menu nav a { padding: 13px 0; border-bottom: 1px solid #303034; font-size: 14px; }
+  .mobile-menu nav a:last-child { color: #ff737c; }
+  .section-pad { padding: 85px 0; }
+  .section-heading { display: block; margin-bottom: 38px; }
+  .section-heading > p { margin-top: 22px; font-size: 14px; }
+  .section-label { margin-bottom: 20px; }
+
+  .hero { min-height: 760px; min-height: 100svh; padding-top: 72px; }
+  .hero-slide img { object-position: 72% 25%; }
+  .hero-shade {
+    background: linear-gradient(90deg, rgba(4,4,6,.94) 0%, rgba(4,4,6,.76) 65%, rgba(4,4,6,.45) 100%),
+                linear-gradient(0deg, rgba(4,4,6,.94), rgba(4,4,6,.2) 55%);
+  }
+  .hero-content { padding-top: 42px; }
+  .hero-top-strip { gap: 10px; margin-bottom: 14px; }
+  .slide-caption-tag { display: none; }
+  .slide-btn { width: 30px; height: 30px; }
+  .hero-copy { padding-bottom: 52px; }
+  .hero h1 { font-size: clamp(3.2rem, 11vw, 4.8rem); margin: 14px 0 18px; }
+  .eyebrow { font-size: 9px; letter-spacing: .12em; line-height: 1.45; }
+  .hero-description { font-size: 14px; line-height: 1.65; }
+  .hero-actions { flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .button { padding: 0 18px; gap: 12px; min-height: 48px; }
+  .hero-bottom > p { display: none; }
+
+  .goals-black-grid { grid-template-columns: 1fr; }
+  .goal-black-card { min-height: auto; padding: 20px; }
+  .goals-foot { align-items: start; gap: 20px; }
+  .goals-foot span { max-width: 190px; line-height: 1.5; }
+  .goals-foot a { white-space: nowrap; }
+  .course-panels, .trainer, .faq-layout, .contact-grid { grid-template-columns: 1fr; }
+  .course-panels { gap: 18px; }
+  .course-image { height: 380px; }
+  .course-content { padding: 25px; }
+  .image-title { left: 25px; }
+  .trainer { gap: 35px; }
+  .trainer-photo { height: auto; aspect-ratio: 4/5; }
+  .trainer-reverse .trainer-photo { order: 0; }
+  .trainer + .trainer { margin-top: 80px; }
+  .trainer-copy h3 { font-size: 5rem; }
+  .stats { gap: 30px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 190px 190px; }
+  .gallery-1 { grid-row: span 2; }
+  .gallery-5 { grid-column: span 2; }
+  .faq-layout { gap: 45px; }
+  .contact-form { padding: 25px; }
+  .contact-card { padding: 28px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 45px; }
+  .footer-top { text-align: left; }
+  .footer-bottom { flex-wrap: wrap; line-height: 1.5; }
+  .footer-bottom span:nth-child(2) { display: none; }
 }
 
 @media (max-width: 420px) {
-  .hero h1 { font-size: 3.2rem; } .hero-actions { gap: 8px; } .hero-actions .button { font-size: 11px; } .form-row { grid-template-columns: 1fr; gap: 23px; } .contact-actions a { padding: 0 13px; } .footer-grid { grid-template-columns: 1fr; } .gallery-grid { grid-template-rows: 220px 160px 160px; }
+  .hero h1 { font-size: 3.2rem; }
+  .hero-actions { gap: 8px; }
+  .hero-actions .button { font-size: 11px; }
+  .form-row { grid-template-columns: 1fr; gap: 23px; }
+  .contact-actions a { padding: 0 13px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-rows: 220px 160px 160px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
