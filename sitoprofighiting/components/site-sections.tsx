@@ -8,31 +8,31 @@ import { Reveal } from './motion'
 
 const goals = [
   {
-    num: '01',
+    id: 'ricominciare',
     title: 'Ricominciare',
     desc: 'Riprendi confidenza con il tuo corpo senza giudizio, al tuo ritmo.',
     suggestion: 'Consigliato: percorsi a zero contatto o Area Donna con Silvia.',
   },
   {
-    num: '02',
+    id: 'dimagrire',
     title: 'Dimagrire',
     desc: 'Allenamenti efficaci e sostenibili per trasformare il fisico e scaricare lo stress.',
     suggestion: 'Consigliato: Extreme Circuit, Kettlebell o Woman Workout.',
   },
   {
-    num: '03',
+    id: 'rafforzare',
     title: 'Rafforzare',
     desc: 'Costruisci forza reale, postura solida e sicurezza mentale.',
     suggestion: 'Consigliato: Kettlebell, Wall Pilates o preparazione atletica con Roberto.',
   },
   {
-    num: '04',
+    id: 'mantenere',
     title: 'Mantenere',
     desc: 'Costanza e tecnica curata per preservare la tua forma nel tempo.',
     suggestion: 'Consigliato: allenamenti costanti tra Area Combat e Benessere.',
   },
   {
-    num: '05',
+    id: 'performance',
     title: 'Performance & Gare',
     desc: 'Preparazione atletica e tecnica di livello agonistico.',
     suggestion: 'Consigliato: Pugilato, Kickboxing, K1 e Muay Thai con Roberto.',
@@ -53,17 +53,13 @@ const wellness = [
   ['Personal Training', 'Percorsi individuali cuciti su misura'],
 ]
 
-function Label({ children, number }: { children: React.ReactNode; number: string }) {
-  return (
-    <p className="section-label">
-      <span>{number} /</span> {children}
-    </p>
-  )
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="section-label">{children}</p>
 }
 
 export function Goals() {
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null)
-  const activeGoal = goals.find((g) => g.num === selectedGoal)
+  const activeGoal = goals.find((g) => g.id === selectedGoal)
 
   return (
     <section className="goals section-pad" id="obiettivi">
@@ -71,7 +67,7 @@ export function Goals() {
         <Reveal>
           <div className="section-heading goal-heading">
             <div>
-              <Label number="01">IL TUO PERCORSO</Label>
+              <Label>IL TUO PERCORSO</Label>
               <h2>
                 Qual è il tuo
                 <br />
@@ -86,30 +82,29 @@ export function Goals() {
           </div>
         </Reveal>
 
-        <div className="goals-grid">
+        <div className="goals-black-grid">
           {goals.map((goal, idx) => {
-            const isSelected = selectedGoal === goal.num
+            const isSelected = selectedGoal === goal.id
             return (
-              <Reveal key={goal.num} delay={idx * 80}>
+              <Reveal key={goal.id} delay={idx * 75}>
                 <article
-                  className={`goal-card ${isSelected ? 'is-selected' : ''}`}
-                  onClick={() => setSelectedGoal(isSelected ? null : goal.num)}
+                  className={`goal-black-card ${isSelected ? 'is-selected' : ''}`}
+                  onClick={() => setSelectedGoal(isSelected ? null : goal.id)}
                   role="button"
                   tabIndex={0}
                   aria-pressed={isSelected}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault()
-                      setSelectedGoal(isSelected ? null : goal.num)
+                      setSelectedGoal(isSelected ? null : goal.id)
                     }
                   }}
                 >
-                  <span className="goal-number">{goal.num} /</span>
-                  <div>
+                  <div className="goal-black-top">
                     <h3>{goal.title}</h3>
-                    <p>{goal.desc}</p>
+                    <ArrowUpRight className="goal-black-arrow" size={19} />
                   </div>
-                  <ArrowUpRight className="goal-arrow" size={19} />
+                  <p>{goal.desc}</p>
                 </article>
               </Reveal>
             )
@@ -163,7 +158,7 @@ export function Courses() {
         <Reveal>
           <div className="section-heading courses-heading">
             <div>
-              <Label number="02">ALLENATI CON NOI</Label>
+              <Label>ALLENATI CON NOI</Label>
               <h2>
                 Due anime.
                 <br />
@@ -219,7 +214,6 @@ export function Courses() {
                     loading="lazy"
                   />
                   <div className="photo-overlay" />
-                  <span className="photo-number">01 / COMBAT</span>
                   <div className="image-title">
                     <span>CON ROBERTO</span>
                     <h3>
@@ -253,7 +247,6 @@ export function Courses() {
                     loading="lazy"
                   />
                   <div className="photo-overlay" />
-                  <span className="photo-number">02 / BENESSERE</span>
                   <div className="image-title">
                     <span>CON SILVIA</span>
                     <h3>
@@ -289,7 +282,7 @@ export function Trainers() {
         <Reveal>
           <div className="section-heading">
             <div>
-              <Label number="03">LE PERSONE, PRIMA DI TUTTO</Label>
+              <Label>LE PERSONE, PRIMA DI TUTTO</Label>
               <h2>
                 Passione che
                 <br />
@@ -312,7 +305,7 @@ export function Trainers() {
                 alt="Roberto, Area Combat, Funzionale e Kids di PRO Fighting Jesolo"
                 loading="lazy"
               />
-              <span>01 / ROBERTO</span>
+              <span>ROBERTO</span>
             </div>
             <div className="trainer-copy">
               <p className="mini-label">AREA COMBAT, FUNZIONALE &amp; KIDS</p>
@@ -368,7 +361,7 @@ export function Trainers() {
                 alt="Silvia, Area Donna, Kettlebell e Wall Pilates di PRO Fighting Jesolo"
                 loading="lazy"
               />
-              <span>02 / SILVIA</span>
+              <span>SILVIA</span>
             </div>
             <div className="trainer-copy">
               <p className="mini-label">AREA DONNA, KETTLEBELL &amp; WALL PILATES</p>
@@ -415,7 +408,7 @@ export function Gallery() {
         <Reveal>
           <div className="section-heading">
             <div>
-              <Label number="04">LA NOSTRA ENERGIA</Label>
+              <Label>LA NOSTRA ENERGIA</Label>
               <h2>
                 Dentro la
                 <br />
@@ -436,9 +429,7 @@ export function Gallery() {
               <figure className={`gallery-item gallery-${i + 1}`}>
                 <img src={src} alt={alt} loading="lazy" />
                 <figcaption>
-                  <span>
-                    0{i + 1} / {label}
-                  </span>
+                  <span>{label}</span>
                   <ArrowUpRight size={17} />
                 </figcaption>
               </figure>
@@ -455,7 +446,7 @@ export function Story() {
     <section className="story section-pad" id="storia">
       <Reveal>
         <div className="story-inner">
-          <Label number="05">LE NOSTRE RADICI</Label>
+          <Label>LE NOSTRE RADICI</Label>
           <div className="story-logo-frame">
             <img
               src="/logo.webp"
@@ -504,7 +495,7 @@ export function Faq() {
       <div className="wrap faq-layout">
         <Reveal>
           <div>
-            <Label number="06">SIAMO QUI PER TE</Label>
+            <Label>SIAMO QUI PER TE</Label>
             <h2>
               Hai delle
               <br />
@@ -521,7 +512,6 @@ export function Faq() {
             <Reveal key={q} delay={i * 70}>
               <details>
                 <summary>
-                  <span className="faq-num">0{i + 1}</span>
                   <span>{q}</span>
                   <Plus size={20} />
                 </summary>
@@ -542,7 +532,7 @@ export function Contact() {
         <Reveal>
           <div className="section-heading">
             <div>
-              <Label number="07">IL PRIMO PASSO È QUI</Label>
+              <Label>IL PRIMO PASSO È QUI</Label>
               <h2>
                 Cominciamo
                 <br />
