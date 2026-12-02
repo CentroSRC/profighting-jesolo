@@ -11,7 +11,7 @@ const goals = [
     num: '01',
     title: 'Ricominciare',
     desc: 'Riprendi confidenza con il tuo corpo senza giudizio, al tuo ritmo.',
-    suggestion: 'Consigliato: percorsi guidati a zero contatto o Area Donna con Silvia.',
+    suggestion: 'Consigliato: percorsi a zero contatto o Area Donna con Silvia.',
   },
   {
     num: '02',
@@ -29,7 +29,7 @@ const goals = [
     num: '04',
     title: 'Mantenere',
     desc: 'Costanza e tecnica curata per preservare la tua forma nel tempo.',
-    suggestion: 'Consigliato: allenamenti settimanali costanti tra Area Combat e Benessere.',
+    suggestion: 'Consigliato: allenamenti costanti tra Area Combat e Benessere.',
   },
   {
     num: '05',
@@ -90,7 +90,7 @@ export function Goals() {
           {goals.map((goal, idx) => {
             const isSelected = selectedGoal === goal.num
             return (
-              <Reveal key={goal.num} delay={idx * 70}>
+              <Reveal key={goal.num} delay={idx * 80}>
                 <article
                   className={`goal-card ${isSelected ? 'is-selected' : ''}`}
                   onClick={() => setSelectedGoal(isSelected ? null : goal.num)}
@@ -215,7 +215,7 @@ export function Courses() {
                 <div className="course-image">
                   <img
                     src="/maestro-roberto-kids.webp"
-                    alt="Allenamento di kickboxing e tecnica con Roberto e ragazzi in palestra"
+                    alt="Allenamento con Roberto e ragazzi in palestra"
                     loading="lazy"
                   />
                   <div className="photo-overlay" />
@@ -244,7 +244,7 @@ export function Courses() {
           )}
 
           {(filter === 'all' || filter === 'wellness') && (
-            <Reveal delay={100}>
+            <Reveal delay={110}>
               <article className="course-panel wellness">
                 <div className="course-image">
                   <img
@@ -309,13 +309,13 @@ export function Trainers() {
             <div className="trainer-photo">
               <img
                 src="/roberto.webp"
-                alt="Roberto, maestro Area Combat, Funzionale e Kids di PRO Fighting Jesolo"
+                alt="Roberto, Area Combat, Funzionale e Kids di PRO Fighting Jesolo"
                 loading="lazy"
               />
-              <span>01 / COMBAT COACH · ROBERTO</span>
+              <span>01 / ROBERTO</span>
             </div>
             <div className="trainer-copy">
-              <p className="mini-label">MAESTRO · AREA COMBAT</p>
+              <p className="mini-label">AREA COMBAT, FUNZIONALE &amp; KIDS</p>
               <h3>
                 Roberto<span>.</span>
               </h3>
@@ -360,18 +360,18 @@ export function Trainers() {
           </article>
         </Reveal>
 
-        <Reveal delay={100}>
+        <Reveal delay={110}>
           <article className="trainer trainer-reverse">
             <div className="trainer-photo">
               <img
                 src="/silvia.webp"
-                alt="Silvia, coach Area Donna, Kettlebell e Wall Pilates di PRO Fighting Jesolo"
+                alt="Silvia, Area Donna, Kettlebell e Wall Pilates di PRO Fighting Jesolo"
                 loading="lazy"
               />
-              <span>02 / WELLNESS COACH · SILVIA</span>
+              <span>02 / SILVIA</span>
             </div>
             <div className="trainer-copy">
-              <p className="mini-label">COACH · AREA DONNA</p>
+              <p className="mini-label">AREA DONNA, KETTLEBELL &amp; WALL PILATES</p>
               <h3>
                 Silvia<span>.</span>
               </h3>
@@ -432,7 +432,7 @@ export function Gallery() {
 
         <div className="gallery-grid">
           {gallery.map(([label, src, alt], i) => (
-            <Reveal key={label} delay={i * 65}>
+            <Reveal key={label} delay={i * 75}>
               <figure className={`gallery-item gallery-${i + 1}`}>
                 <img src={src} alt={alt} loading="lazy" />
                 <figcaption>
@@ -456,12 +456,14 @@ export function Story() {
       <Reveal>
         <div className="story-inner">
           <Label number="05">LE NOSTRE RADICI</Label>
-          <img
-            src="/logo.webp"
-            alt="Logo storico di PRO Fighting Jesolo in memoria di Federico Martini"
-            className="story-logo-img"
-            loading="lazy"
-          />
+          <div className="story-logo-frame">
+            <img
+              src="/logo.webp"
+              alt="Logo di PRO Fighting Jesolo in memoria di Federico Martini"
+              className="story-logo-img"
+              loading="lazy"
+            />
+          </div>
           <h2>
             Un simbolo,
             <br />
@@ -516,8 +518,8 @@ export function Faq() {
         </Reveal>
         <div className="faq-list">
           {faqs.map(([q, a], i) => (
-            <Reveal key={q} delay={i * 60}>
-              <details className="faq-item">
+            <Reveal key={q} delay={i * 70}>
+              <details>
                 <summary>
                   <span className="faq-num">0{i + 1}</span>
                   <span>{q}</span>
@@ -564,7 +566,7 @@ export function Contact() {
                 number="393286355987"
               />
             </Reveal>
-            <Reveal delay={90}>
+            <Reveal delay={95}>
               <ContactCard
                 name="Silvia"
                 area="AREA DONNA, KETTLEBELL & WALL PILATES"
@@ -573,7 +575,7 @@ export function Contact() {
               />
             </Reveal>
           </div>
-          <Reveal delay={120}>
+          <Reveal delay={130}>
             <ContactForm />
           </Reveal>
         </div>
